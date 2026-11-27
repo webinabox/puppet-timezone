@@ -53,7 +53,7 @@ class timezone (
   $autoupgrade = false
 ) inherits timezone::params {
 
-  validate_bool($autoupgrade)
+  assert_type(Boolean, $autoupgrade)
 
   case $ensure {
     /(present)/: {
