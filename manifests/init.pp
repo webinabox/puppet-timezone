@@ -53,7 +53,7 @@ class timezone (
   $autoupgrade = false
 ) inherits timezone::params {
 
-  validate_bool($autoupgrade)
+  assert_type(Boolean, $autoupgrade)
 
   case $ensure {
     /(present)/: {
@@ -89,7 +89,7 @@ class timezone (
       content => template($timezone::params::timezone_file_template),
     }
     if $ensure == 'present' and $timezone::params::timezone_update {
-      $e_command = $::osfamily ? {
+      $e_command = $facts['os']['family'] ? {
         /(Suse|Archlinux)/ => "${timezone::params::timezone_update} ${timezone}",
         default            => $timezone::params::timezone_update
       }
