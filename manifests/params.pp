@@ -3,7 +3,7 @@
 # Defines all the variables used in the module.
 #
 class timezone::params {
-  case $::osfamily {
+  case $facts['os']['family'] {
     'Debian': {
       $package = 'tzdata'
       $zoneinfo_dir = '/usr/share/zoneinfo/'
@@ -16,7 +16,7 @@ class timezone::params {
       $package = 'tzdata'
       $zoneinfo_dir = '/usr/share/zoneinfo/'
       $localtime_file = '/etc/localtime'
-      case $::operatingsystemmajrelease {
+      case $facts['os']['release']['major'] {
         '7': {
           $timezone_file = false
         }
@@ -56,9 +56,9 @@ class timezone::params {
       $timezone_file = false
     }
     default: {
-      case $::operatingsystem {
+      case $facts['os']['name'] {
         default: {
-          fail("Unsupported platform: ${::osfamily}/${::operatingsystem}")
+          fail("Unsupported platform: ${facts['os']['family']}/${facts['os']['name']}")
         }
       }
     }
